@@ -43,17 +43,13 @@ describe('dungeon rotation', () => {
     ).toEqual([GRASP_OF_AVARICE, WARLORDS_RUIN]);
   });
 
-  it('fills incomplete live data while preserving unexpected live data', () => {
+  it('fills missing slots only when live challenges agree with the schedule', () => {
     const reset = Date.parse('2026-11-24T17:00:00Z');
 
     expect(resolveRotatingDungeonHashes([], reset)).toEqual([DUALITY, VESPERS_HOST]);
 
     expect(resolveRotatingDungeonHashes([DUALITY], reset)).toEqual([DUALITY, VESPERS_HOST]);
 
-    expect(resolveRotatingDungeonHashes([PROPHECY], reset)).toEqual([
-      DUALITY,
-      VESPERS_HOST,
-      PROPHECY,
-    ]);
+    expect(resolveRotatingDungeonHashes([PROPHECY], reset)).toEqual([PROPHECY]);
   });
 });

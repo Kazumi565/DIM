@@ -60,7 +60,7 @@ export function getExpectedRotatingDungeonHashes(at = Date.now()): number[] {
 
 /**
  * Determine the currently featured dungeons. Prefer live Bungie challenges when they identify the rotation.
- * Fall back to the expected rotation only when fewer than two live dungeon challenges remain visible.
+ * Fill missing slots from the schedule only when the visible challenges agree with it.
  */
 export function resolveRotatingDungeonHashes(
   liveActivityHashes: Iterable<number>,
@@ -72,5 +72,6 @@ export function resolveRotatingDungeonHashes(
     return liveHashes;
   }
 
-  return [...new Set([...getExpectedRotatingDungeonHashes(at), ...liveHashes])];
+  const expectedHashes = getExpectedRotatingDungeonHashes(at);
+  return liveHashes.every((hash) => expectedHashes.includes(hash)) ? expectedHashes : liveHashes;
 }
